@@ -16,7 +16,7 @@ enum MenuAction {
   ShowTables
 };
 
-void initializeDemo(Database &db);
+void initializeDatabase(Database &db);
 void runReport(Database &db, int number, const vector<string> &parameters,
                bool useDefaults);
 void interactiveMenu(Database &db);

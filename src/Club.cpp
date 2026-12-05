@@ -77,7 +77,7 @@ void tableCounts(Database &db) {
 }
 } // namespace
 
-void initializeDemo(Database &db) {
+void initializeDatabase(Database &db) {
   db.execute(readFile("sql/schema.sql"));
   try {
     db.execute(readFile("sql/seed.sql"));
