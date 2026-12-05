@@ -1,0 +1,6 @@
+.env
+.deps/
+bin/
+build/
+*.o
+*.out

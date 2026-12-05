@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Настроить PostgreSQL", "type": "process", "command": "bash", "args": ["setup.sh"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "presentation": {"reveal": "always", "focus": true}},
+    {"label": "Собрать C++", "type": "process", "command": "bash", "args": ["build.sh"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": ["$gcc"], "group": {"kind": "build", "isDefault": true}},
+    {"label": "Запустить C++", "type": "process", "command": "bash", "args": ["run.sh"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "presentation": {"reveal": "always", "focus": true, "panel": "dedicated"}},
+    {"label": "Показать 10 запросов", "type": "process", "command": "bash", "args": ["run.sh", "--demo"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "presentation": {"reveal": "always", "focus": true}},
+    {"label": "Проверить C++ и PostgreSQL", "type": "process", "command": "bash", "args": ["run.sh", "--self-test"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "presentation": {"reveal": "always", "focus": true}}
+  ]
+}
