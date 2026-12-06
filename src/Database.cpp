@@ -1,4 +1,5 @@
 #include "Database.h"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -54,20 +55,42 @@ string readFile(const string &path) {
   return contents.str();
 }
 
+namespace {
+size_t textWidth(const string &text) {
+  size_t width = 0;
+  // В UTF-8 русская буква занимает несколько байт, но одну позицию.
+  for (unsigned char symbol : text)
+    if ((symbol & 0xC0) != 0x80)
+      ++width;
+  return width;
+}
+} // namespace
+
 void printResult(const Result &result) {
+  vector<size_t> widths(result.columns());
+  for (int column = 0; column < result.columns(); ++column) {
+    widths[column] = textWidth(result.column(column));
+    for (int row = 0; row < result.rows(); ++row)
+      widths[column] = max(widths[column], textWidth(result.value(row, column)));
+  }
+  auto printCell = [&](const string &text, int column) {
+    if (column)
+      cout << " | ";
+    cout << text << string(widths[column] - textWidth(text), ' ');
+  };
+  cout << '\n';
+  for (int column = 0; column < result.columns(); ++column)
+    printCell(result.column(column), column);
   cout << '\n';
   for (int column = 0; column < result.columns(); ++column) {
     if (column)
-      cout << " | ";
-    cout << result.column(column);
+      cout << "-+-";
+    cout << string(widths[column], '-');
   }
-  cout << '\n' << string(70, '-') << '\n';
+  cout << '\n';
   for (int row = 0; row < result.rows(); ++row) {
-    for (int column = 0; column < result.columns(); ++column) {
-      if (column)
-        cout << " | ";
-      cout << result.value(row, column);
-    }
+    for (int column = 0; column < result.columns(); ++column)
+      printCell(result.value(row, column), column);
     cout << '\n';
   }
   cout << "Строк: " << result.rows() << '\n';
